@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Successful</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="header">
+  <div class="logo" onclick="location.href='index.html'">Shopkart</div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search for products...">
+    <button onclick="searchProducts()">Search</button>
+  </div>
+
+  <div class="cart-btn" onclick="location.href='cart.html'">
+    🛒 Cart <span id="cartCount">0</span>
+  </div>
+</div>
+
+<div class="container" style="text-align:center">
+  <h1>🎉 Order Successful!</h1>
+  <p>Thank you for shopping.</p>
+  <a class="btn" href="index.html">Back to Home</a>
+</div>
+
+<script>
+  localStorage.removeItem("cart");
+</script>
+
+</body>
+</html>

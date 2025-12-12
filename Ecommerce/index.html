@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopkart | Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <h1 class="logo">Shopkart</h1>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for products...">
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <a href="cart.html" class="cart-btn">
+            Cart <span id="cart-count">0</span>
+        </a>
+    </header>
+
+    <div class="container">
+        <h2>Products</h2>
+
+        <!-- Filter & Sort Section -->
+        <div class="filter-section">
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="electronics">Electronics</option>
+                <option value="fashion">Fashion</option>
+                <option value="home">Home</option>
+            </select>
+
+            <select id="sortFilter">
+                <option value="default">Sort By</option>
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
+            </select>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="productList" class="product-grid"></div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script>
+        // Format price correctly
+        function formatPrice(amount) {
+            return "₹" + amount.toFixed(2);
+        }
+
+        // Load stored cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            document.getElementById("cart-count").textContent = cart.length;
+        }
+
+        // Render products
+        function renderProducts(products) {
+            const list = document.getElementById("productList");
+            list.innerHTML = "";
+
+            products.forEach(p => {
+                const item = document.createElement("div");
+                item.classList.add("product-card");
+
+                item.innerHTML = `
+                    <img src="${p.image}" alt="${p.name}">
+                    <h3>${p.name}</h3>
+                    <p class="price">${formatPrice(p.price)}</p>
+                    <button onclick="addToCart(${p.id})">Add to Cart</button>
+                `;
+
+                list.appendChild(item);
+            });
+        }
+
+        // Add to Cart
+        function addToCart(id) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const item = products.find(p => p.id === id);
+
+            cart.push(item);
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            updateCartCount();
+            alert("Product added to cart!");
+        }
+
+        // Filters
+        document.getElementById("categoryFilter").addEventListener("change", applyFilters);
+        document.getElementById("sortFilter").addEventListener("change", applyFilters);
+
+        function applyFilters() {
+            let filtered = [...products];
+
+            // Category filter
+            const category = document.getElementById("categoryFilter").value;
+            if (category !== "all") {
+                filtered = filtered.filter(p => p.category === category);
+            }
+
+            // Sorting
+            const sort = document.getElementById("sortFilter").value;
+            if (sort === "low-high") filtered.sort((a, b) => a.price - b.price);
+            if (sort === "high-low") filtered.sort((a, b) => b.price - a.price);
+
+            renderProducts(filtered);
+        }
+
+        // Search
+        document.getElementById("searchBtn").addEventListener("click", () => {
+            let keyword = document.getElementById("searchInput").value.toLowerCase();
+            let result = products.filter(p => p.name.toLowerCase().includes(keyword));
+            renderProducts(result);
+        });
+
+        // Initial load
+        renderProducts(products);
+        updateCartCount();
+    </script>
+
+</body>
+</html>

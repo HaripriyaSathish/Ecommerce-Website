@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="header">
+  <div class="logo" onclick="location.href='index.html'">Shopkart</div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search for products...">
+    <button onclick="searchProducts()">Search</button>
+  </div>
+
+  <div class="cart-btn" onclick="location.href='cart.html'">
+    🛒 Cart <span id="cartCount">0</span>
+  </div>
+</div>
+
+<div class="container" id="details"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+<script>
+  const id = new URLSearchParams(location.search).get("id");
+  const p = PRODUCTS.find(x => x.id == id);
+
+  document.getElementById("details").innerHTML = `
+    <h1>${p.name}</h1>
+    <img src="${p.img}" style="max-width:300px">
+    <h2>₹${format(p.price)}</h2>
+    <p>Category: ${p.category}</p>
+    <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+  `;
+</script>
+
+</body>
+</html>
